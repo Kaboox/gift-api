@@ -17,6 +17,7 @@ import org.springframework.util.StringUtils;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @RequiredArgsConstructor
 @Service
@@ -29,7 +30,7 @@ public class KidService {
         Specification<Kid> spec = KidSpecs.buildSpecification(criteria);
 
         return kidRepository.findAll(spec, pageable)
-                .map(kid -> new KidDTO(kid.getId(), kid.getFirstName(), kid.getLastName(), kid.getDateOfBirth()));
+                .map(kid -> new KidDTO(kid.getId(), kid.getFirstName(), kid.getLastName(), kid.getDateOfBirth(), kid.getVersion()));
     }
 
     public KidDTO getKidById(int id) {
@@ -51,8 +52,10 @@ public class KidService {
         if (command == null) {
             throw new GiftException("UpdateKidCommand cannot be null");
         }
-        if (!kidRepository.existsById(id)) {
-            throw new GiftException("No kid with id: " + id + " found in db");
+        Kid existingKid = kidRepository.findById(id)
+                .orElseThrow(() -> new GiftException("No kid with id: " + id + " in db"));
+        if (!Objects.equals(existingKid.getVersion(), command.version())) {
+            throw new GiftException("Update rejected for kid: " + id + " - wrong version");
         }
 
         // pewnie logika prezentow ktora sa juz przypisane?
@@ -61,10 +64,11 @@ public class KidService {
                 .firstName(command.firstName())
                 .lastName(command.lastName())
                 .dateOfBirth(command.dateOfBirth())
+                .version(command.version())
                 .build();
         kidToSave.setId(id);
 
-        Kid savedKid = kidRepository.save(kidToSave);
+        Kid savedKid = kidRepository.saveAndFlush(kidToSave);
         return KidDTO.fromEntity(savedKid);
     }
 
