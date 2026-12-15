@@ -12,6 +12,7 @@ import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 import org.example.giftapi.Kid.Model.KidDTO.*;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.time.LocalDateTime;
@@ -25,12 +26,13 @@ public class KidService {
 
     private final KidRepository kidRepository;
 
+    @Transactional(readOnly = true)
     public Page<KidDTO> getAllKids(Map<String, String> searchCriteria, Pageable pageable) {
         Map<String, String> criteria = (searchCriteria == null) ? Map.of() : searchCriteria;
         Specification<Kid> spec = KidSpecs.buildSpecification(criteria);
 
         return kidRepository.findAll(spec, pageable)
-                .map(kid -> new KidDTO(kid.getId(), kid.getFirstName(), kid.getLastName(), kid.getDateOfBirth(), kid.getVersion()));
+                .map(KidDTO::fromEntity);
     }
 
     public KidDTO getKidById(int id) {
@@ -38,6 +40,7 @@ public class KidService {
                 .orElseThrow(() -> new GiftException("Cannot find a kid with provided id: " + id)));
     }
 
+    @Transactional
     public KidDTO create(CreateKidCommand command) {
         if (command == null) {
             throw new IllegalArgumentException("Cannot pass null Kid");

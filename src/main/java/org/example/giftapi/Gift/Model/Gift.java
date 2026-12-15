@@ -1,4 +1,4 @@
-package org.example.giftapi.Present.Model;
+package org.example.giftapi.Gift.Model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -10,12 +10,10 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.example.giftapi.Kid.Model.Kid;
 
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -23,7 +21,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @Builder
 @Entity
-public class Present {
+public class Gift {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

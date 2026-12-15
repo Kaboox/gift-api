@@ -11,7 +11,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.example.giftapi.Present.Model.Present;
+import org.example.giftapi.Gift.Model.Gift;
+import org.hibernate.annotations.BatchSize;
 
 import java.time.LocalDateTime;
 import java.util.Set;
@@ -35,7 +36,8 @@ public class Kid {
     private LocalDateTime dateOfBirth;
 
     @OneToMany(mappedBy = "kid")
-    private Set<Present> present;
+    @BatchSize(size = 10)
+    private Set<Gift> gifts;
 
     @Version
     private long version;
