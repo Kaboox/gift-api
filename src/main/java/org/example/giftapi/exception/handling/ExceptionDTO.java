@@ -1,4 +1,4 @@
-package org.example.giftapi.common.handling;
+package org.example.giftapi.exception.handling;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;

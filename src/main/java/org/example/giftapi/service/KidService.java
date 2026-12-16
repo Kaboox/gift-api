@@ -1,22 +1,20 @@
-package org.example.giftapi.Kid;
+package org.example.giftapi.service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.giftapi.Kid.Model.CreateKidCommand;
-import org.example.giftapi.Kid.Model.Kid;
-import org.example.giftapi.Kid.Model.KidDTO;
-import org.example.giftapi.Kid.Model.UpdateKidCommand;
-import org.example.giftapi.common.exception.GiftException;
+import org.example.giftapi.search.KidSpecs;
+import org.example.giftapi.model.command.CreateKidCommand;
+import org.example.giftapi.model.Kid;
+import org.example.giftapi.model.dto.KidDTO;
+import org.example.giftapi.model.command.UpdateKidCommand;
+import org.example.giftapi.exception.GiftException;
+import org.example.giftapi.repository.KidRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import org.example.giftapi.Kid.Model.KidDTO.*;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 

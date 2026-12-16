@@ -1,13 +1,14 @@
-package org.example.giftapi.Gift;
+package org.example.giftapi.service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.giftapi.Gift.Model.CreateGiftCommand;
-import org.example.giftapi.Gift.Model.Gift;
-import org.example.giftapi.Gift.Model.GiftDTO;
-import org.example.giftapi.Gift.Model.UpdateGiftCommand;
-import org.example.giftapi.Kid.KidRepository;
-import org.example.giftapi.Kid.Model.Kid;
-import org.example.giftapi.common.exception.GiftException;
+import org.example.giftapi.model.command.CreateGiftCommand;
+import org.example.giftapi.model.Gift;
+import org.example.giftapi.model.dto.GiftDTO;
+import org.example.giftapi.model.command.UpdateGiftCommand;
+import org.example.giftapi.repository.GiftRepository;
+import org.example.giftapi.repository.KidRepository;
+import org.example.giftapi.model.Kid;
+import org.example.giftapi.exception.GiftException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -56,13 +57,10 @@ public class GiftService {
 
     @Transactional
     public GiftDTO updateGift(int kidId, int id, UpdateGiftCommand command) {
-        if (!giftRepository.existsByKidIdAndId(kidId, id)) {
-            throw new  GiftException("No present found with id: " + id + " for kid: " + kidId);
-        }
         if (command == null) {
             throw new GiftException("UpdateGiftCommand cannot be null");
         }
-
+        //TODO POPRAW
         Kid kid = kidRepository.findById(kidId)
                 .orElseThrow(() -> new GiftException("No kid with id: " + kidId + " found in db"));
 
@@ -75,6 +73,14 @@ public class GiftService {
         Gift savedGift = giftRepository.saveAndFlush(gift);
         return GiftDTO.fromEntity(savedGift);
 
+    }
+
+    @Transactional
+    public void deleteGift(int kidId, int id) {
+        long deletedCount = giftRepository.deleteByKidIdAndId(kidId, id);
+        if (deletedCount == 0){
+            throw new GiftException("No gift with id: " + id + " found for kid: " + kidId);
+        }
     }
 
 

@@ -1,4 +1,4 @@
-package org.example.giftapi.common.handling;
+package org.example.giftapi.exception.handling;
 
 import lombok.Getter;
 
@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Getter
-public class ValidationErrorDTO  extends ExceptionDTO{
+public class ValidationErrorDTO  extends ExceptionDTO {
     private static final String MESSAGE = "Validation errors";
 
     private final List<ViolationInfo> violations = new ArrayList<>();

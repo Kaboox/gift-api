@@ -1,8 +1,8 @@
-package org.example.giftapi.Kid.Model;
+package org.example.giftapi.model.command;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
-import jakarta.validation.constraints.Positive;
+import org.example.giftapi.model.Kid;
 
 import java.time.LocalDateTime;
 

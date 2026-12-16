@@ -1,7 +1,7 @@
-package org.example.giftapi.Kid;
+package org.example.giftapi.search;
 
-import org.example.giftapi.Kid.Model.Kid;
-import org.example.giftapi.common.exception.GiftException;
+import org.example.giftapi.model.Kid;
+import org.example.giftapi.exception.GiftException;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.util.StringUtils;
 

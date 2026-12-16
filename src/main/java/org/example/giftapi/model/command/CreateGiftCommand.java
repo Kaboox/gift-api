@@ -1,4 +1,6 @@
-package org.example.giftapi.Gift.Model;
+package org.example.giftapi.model.command;
+
+import org.example.giftapi.model.Gift;
 
 import java.math.BigDecimal;
 

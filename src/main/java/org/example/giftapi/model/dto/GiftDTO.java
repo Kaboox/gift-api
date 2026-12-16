@@ -1,6 +1,7 @@
-package org.example.giftapi.Gift.Model;
+package org.example.giftapi.model.dto;
 
 import lombok.Builder;
+import org.example.giftapi.model.Gift;
 
 import java.math.BigDecimal;
 
