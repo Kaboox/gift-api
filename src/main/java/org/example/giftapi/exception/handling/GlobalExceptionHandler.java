@@ -1,6 +1,6 @@
-package org.example.giftapi.common.handling;
+package org.example.giftapi.exception.handling;
 
-import org.example.giftapi.common.exception.GiftException;
+import org.example.giftapi.exception.GiftException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;

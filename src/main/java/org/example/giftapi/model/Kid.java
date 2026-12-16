@@ -1,4 +1,4 @@
-package org.example.giftapi.Kid.Model;
+package org.example.giftapi.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,7 +11,6 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.example.giftapi.Gift.Model.Gift;
 import org.hibernate.annotations.BatchSize;
 
 import java.time.LocalDateTime;

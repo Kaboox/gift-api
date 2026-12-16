@@ -1,4 +1,4 @@
-package org.example.giftapi.Kid.Model;
+package org.example.giftapi.model.command;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

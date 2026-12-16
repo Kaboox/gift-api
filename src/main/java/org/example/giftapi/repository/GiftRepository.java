@@ -1,7 +1,6 @@
-package org.example.giftapi.Gift;
+package org.example.giftapi.repository;
 
-import org.example.giftapi.Gift.Model.Gift;
-import org.example.giftapi.Kid.Model.Kid;
+import org.example.giftapi.model.Gift;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
@@ -12,5 +11,6 @@ public interface GiftRepository extends JpaRepository<Gift, Integer> {
 
     boolean existsByKidIdAndId(Integer kidId, Integer id);
 
-    Integer kid(Kid kid);
+    long deleteByKidIdAndId(Integer kidId, Integer id);
+
 }
