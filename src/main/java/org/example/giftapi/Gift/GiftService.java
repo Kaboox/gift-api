@@ -56,18 +56,23 @@ public class GiftService {
 
     @Transactional
     public GiftDTO updateGift(int kidId, int id, UpdateGiftCommand command) {
-        Gift gift = giftRepository.findByKidIdAndId(kidId, id)
-                .orElseThrow(() -> new GiftException("No present found with id: " + id + " for kid: " + kidId));
-
+        if (!giftRepository.existsByKidIdAndId(kidId, id)) {
+            throw new  GiftException("No present found with id: " + id + " for kid: " + kidId);
+        }
         if (command == null) {
             throw new GiftException("UpdateGiftCommand cannot be null");
         }
 
-        // nulle dostaje w zwrocie
+        Kid kid = kidRepository.findById(kidId)
+                .orElseThrow(() -> new GiftException("No kid with id: " + kidId + " found in db"));
+
+        Gift gift = new Gift();
+        gift.setId(id);
         gift.setName(command.name());
         gift.setPrice(command.price());
+        gift.setKid(kid);
 
-        Gift savedGift = giftRepository.save(gift);
+        Gift savedGift = giftRepository.saveAndFlush(gift);
         return GiftDTO.fromEntity(savedGift);
 
     }

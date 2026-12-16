@@ -37,7 +37,7 @@ public class GiftController {
     }
 
     @PutMapping("/api/v1/kids/{kidId}/gifts/{id}")
-    public ResponseEntity<GiftDTO> updateGift(@PathVariable int kidId, @PathVariable int id, UpdateGiftCommand command) {
+    public ResponseEntity<GiftDTO> updateGift(@PathVariable int kidId, @PathVariable int id, @RequestBody UpdateGiftCommand command) {
         return new ResponseEntity<>(giftService.updateGift(kidId, id, command), HttpStatus.OK);
     }
 
