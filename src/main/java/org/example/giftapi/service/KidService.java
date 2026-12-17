@@ -55,7 +55,10 @@ public class KidService {
         return mapToDTO(kidRepository.saveAndFlush(kidToSave));
     }
 
+    @Transactional
     public void deleteKid(int id) {
-        kidRepository.deleteById(id);
+        Kid kid = kidRepository.findById(id)
+                .orElseThrow(() -> new GiftException("Cannot find a kid with provided id: " + id));
+        kidRepository.delete(kid);
     }
 }

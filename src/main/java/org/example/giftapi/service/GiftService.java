@@ -71,9 +71,8 @@ public class GiftService {
     public void deleteGift(int kidId, int id) {
         long deletedCount = giftRepository.deleteByKidIdAndId(kidId, id);
         if (deletedCount == 0){
-            throw new GiftException("No gift with id: " + id + " found for kid: " + kidId);
+            throw new GiftException("No gift with id: " + id + " found in db for kid: " + kidId);
         }
-        System.out.println(deletedCount);
     }
 
 }

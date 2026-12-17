@@ -34,6 +34,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
 
@@ -178,18 +179,63 @@ public class KidServiceTest {
 //        verifyNoInteractions(kidRepository);
 //    }
 
-//    void testUpdateKid_HappyPath_ResultsInKidBeingUpdated() {
-//        int kidId = 1;
-//        UpdateKidCommand command = new UpdateKidCommand("Kacperito", "Bombito", LocalDateTime.of(2015, 10, 12, 12, 24), 0L);
-//
-//        Kid savedKid = new Kid();
-//        savedKid.setId(kidId);
-//
-//        when(kidRepository.saveAndFlush(any(Kid.class))).thenReturn(savedKid);
-//
-//        KidDTO result = kidService.updateKid(kidId, command);
-//
-//        ;
-//
-//    }
+    @Test
+    void testUpdateKid_HappyPath_ResultsInKidBeingUpdated() {
+        int kidId = 1;
+        UpdateKidCommand command = new UpdateKidCommand("Kacperito", "Bombito", LocalDateTime.of(2015, 10, 12, 12, 24), 0L);
+
+        when(kidRepository.saveAndFlush(any(Kid.class))).thenAnswer(invocation -> {
+            Kid kidToSave = invocation.getArgument(0);
+            kidToSave.setId(kidId);
+            return kidToSave;
+        });
+
+        KidDTO result = kidService.updateKid(kidId, command);
+
+        verify(kidRepository).saveAndFlush(kidArgumentCaptor.capture());
+
+        Kid kidSaved = kidArgumentCaptor.getValue();
+        assertThat(kidSaved.getId()).isEqualTo(kidId);
+        assertThat(kidSaved.getFirstName()).isEqualTo(command.firstName());
+        assertThat(kidSaved.getLastName()).isEqualTo(command.lastName());
+        assertThat(kidSaved.getDateOfBirth()).isEqualTo(command.dateOfBirth());
+        assertThat(kidSaved.getVersion()).isEqualTo(command.version());
+
+        assertThat(result.id()).isEqualTo(kidId);
+        assertThat(result.firstName()).isEqualTo(command.firstName());
+        assertThat(result.lastName()).isEqualTo(command.lastName());
+        assertThat(result.dateOfBirth()).isEqualTo(command.dateOfBirth());
+        assertThat(result.version()).isEqualTo(command.version());
+    }
+
+    @Test
+    void deleteKid_shouldDeleteKidWhenExists() {
+        // given
+        int kidId = 1;
+        Kid kid = new Kid();
+        kid.setId(kidId);
+        when(kidRepository.findById(kidId)).thenReturn(Optional.of(kid));
+
+        // when
+        kidService.deleteKid(kidId);
+
+        // then
+        verify(kidRepository).findById(kidId);
+        verify(kidRepository).delete(kid);
+    }
+
+    @Test
+    void deleteKid_whenKidNotFound_shouldThrowGiftException() {
+        // given
+        int kidId = 99;
+        when(kidRepository.findById(kidId)).thenReturn(Optional.empty());
+
+        // when / then
+        assertThatThrownBy(() -> kidService.deleteKid(kidId))
+                .isInstanceOf(GiftException.class)
+                .hasMessage("Cannot find a kid with provided id: " + kidId);
+
+        verify(kidRepository).findById(kidId);
+        verifyNoMoreInteractions(kidRepository);
+    }
 }

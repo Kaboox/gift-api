@@ -14,12 +14,4 @@ public record CreateGiftCommand(
     @NotNull
     @PositiveOrZero(message = "PRICE_NON_NEGATIVE")
     BigDecimal price
-) {
-    public Gift toEntity() {
-        return Gift.builder()
-                .name(name)
-                .price(price)
-                .build();
-    }
-
-}
+) {}
