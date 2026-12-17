@@ -39,7 +39,7 @@ public class KidController {
     private final GiftService giftService;
 
     @GetMapping
-    public ResponseEntity<PagedModel<KidDTO>> getAllKids(@RequestParam(required = false)Map<String, String> searchCriteria, @PageableDefault(size = 10) Pageable pageable) {
+    public ResponseEntity<PagedModel<KidDTO>> getAllKids(@RequestParam(required = false) Map<String, String> searchCriteria, @PageableDefault(size = 10) Pageable pageable) {
         Page<KidDTO> page = kidService.getAllKids(searchCriteria ,pageable);
         return new ResponseEntity<>(new PagedModel<>(page), HttpStatus.OK);
     }
@@ -55,24 +55,23 @@ public class KidController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<KidDTO> updateKid(@PathVariable int id, @RequestBody UpdateKidCommand command) {
+    public ResponseEntity<KidDTO> updateKid(@PathVariable int id, @RequestBody @Valid UpdateKidCommand command) {
         return new ResponseEntity<>(kidService.updateKid(id, command), HttpStatus.OK);
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteKid(@PathVariable int id) {
+    public ResponseEntity<Void> deleteKid(@PathVariable int id) {
         kidService.deleteKid(id);
         return ResponseEntity.noContent().build();
     }
 
-
     @GetMapping("/{kidId}/gifts")
-    public ResponseEntity<List<GiftDTO>> getAll(@PathVariable int kidId) {
+    public ResponseEntity<List<GiftDTO>> getAllGifts(@PathVariable int kidId) {
         return new ResponseEntity<>(giftService.getAll(kidId), HttpStatus.OK);
     }
 
     @PostMapping("/{kidId}/gifts")
-    public ResponseEntity<GiftDTO> create(@PathVariable int kidId, @RequestBody CreateGiftCommand command) {
+    public ResponseEntity<GiftDTO> createGift(@PathVariable int kidId, @RequestBody @Valid CreateGiftCommand command) {
         return new ResponseEntity<>(giftService.createGift(kidId, command), HttpStatus.CREATED);
     }
 
@@ -82,13 +81,14 @@ public class KidController {
     }
 
     @PutMapping("/{kidId}/gifts/{id}")
-    public ResponseEntity<GiftDTO> updateGift(@PathVariable int kidId, @PathVariable int id, @RequestBody UpdateGiftCommand command) {
+    public ResponseEntity<GiftDTO> updateGift(@PathVariable int kidId, @PathVariable int id, @RequestBody @Valid UpdateGiftCommand command) {
         return new ResponseEntity<>(giftService.updateGift(kidId, id, command), HttpStatus.OK);
     }
 
     @DeleteMapping("/{kidId}/gifts/{id}")
     public ResponseEntity<Void> deleteGift(@PathVariable int kidId, @PathVariable int id) {
-        return new ResponseEntity<>(HttpStatus.OK);
+        giftService.deleteGift(kidId, id);
+        return ResponseEntity.noContent().build();
     }
 
 
