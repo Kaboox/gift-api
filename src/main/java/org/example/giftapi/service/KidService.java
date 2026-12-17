@@ -49,6 +49,7 @@ public class KidService {
         return mapToDTO(savedKid);
     }
 
+    @Transactional
     public KidDTO updateKid(int id, UpdateKidCommand command) {
         Kid kidToSave = KidMapper.prepareForUpdate(command, id);
         return mapToDTO(kidRepository.saveAndFlush(kidToSave));
