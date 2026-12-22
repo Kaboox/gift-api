@@ -17,11 +17,4 @@ public record CreateKidCommand(
         @PastOrPresent(message = "FUTURE_DATE_OF_BIRTH")
         LocalDateTime dateOfBirth
 ) {
-    public Kid toEntity() {
-        return Kid.builder()
-                .firstName(firstName)
-                .lastName(lastName)
-                .dateOfBirth(dateOfBirth)
-                .build();
-    }
 }
