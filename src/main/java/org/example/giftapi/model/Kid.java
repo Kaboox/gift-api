@@ -13,6 +13,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.BatchSize;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Set;
 
@@ -32,7 +33,7 @@ public class Kid {
 
     private String lastName;
 
-    private LocalDateTime dateOfBirth;
+    private LocalDate dateOfBirth;
 
     @OneToMany(mappedBy = "kid")
     @BatchSize(size = 10)

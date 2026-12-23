@@ -6,6 +6,7 @@ import org.example.giftapi.model.Kid;
 
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -15,7 +16,7 @@ public record KidDTO(
         Integer id,
         String firstName,
         String lastName,
-        LocalDateTime dateOfBirth,
+        LocalDate dateOfBirth,
         long version
 ) {}
 
