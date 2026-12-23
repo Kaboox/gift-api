@@ -5,6 +5,7 @@ import org.example.giftapi.model.Kid;
 import org.example.giftapi.repository.KidRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StopWatch;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.BufferedReader;
@@ -15,14 +16,18 @@ import java.time.LocalDate;
 @Service
 @RequiredArgsConstructor
 public class FileService {
+    private static final int LOG_EVERY = 100_000;
 
     private final KidRepository kidRepository;
 
     // logowanie i przyspieszyc proces minimum 5/6k na sekunde save , 200mb na heapie
+    // na starcie zajmuje to okolo 55s 54.9/55.6s
     @Transactional
     public void upload(MultipartFile file) {
+        StopWatch stopWatch = new StopWatch("kid-upload");
+        long count = 0;
+        stopWatch.start();
 
-//        BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()));
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()))) {
             String line;
             line = reader.readLine();
@@ -34,7 +39,14 @@ public class FileService {
                         .dateOfBirth(LocalDate.parse(parts[2]))
                         .build();
                 kidRepository.save(kidToSave);
+                count++;
+
+                if (count % LOG_EVERY == 0) {
+                    System.out.println("Took: " + stopWatch.getTotalTimeSeconds());
+                }
             }
+            stopWatch.stop();
+            System.out.println(stopWatch.getTotalTimeSeconds());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
