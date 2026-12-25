@@ -27,8 +27,9 @@ import java.util.Set;
 public class Kid {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "kid_seq")
-    @SequenceGenerator(name = "kid_seq", sequenceName = "kid_seq", allocationSize = 1000)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "kid_seq")
+//    @SequenceGenerator(name = "kid_seq", sequenceName = "kid_seq", allocationSize = 1000)
     private Integer id;
 
     private String firstName;
