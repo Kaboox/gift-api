@@ -1,6 +1,7 @@
 package org.example.giftapi.service;
 
 import com.opencsv.bean.HeaderColumnNameMappingStrategy;
+import jakarta.persistence.EntityManager;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.SequenceGenerator;
@@ -30,6 +31,8 @@ public class FileService {
 
     private final KidRepository kidRepository;
 
+    private final EntityManager entityManager;
+
     // logowanie i przyspieszyc proces minimum 5/6k na sekunde save , 200mb na heapie
     // przed optymalizacja
     // na starcie zajmuje to okolo 55s 54.9/55.6s/57.5s
@@ -58,6 +61,8 @@ public class FileService {
 // - 80000 lines | batch 150 ms | heap 82 mb
 // - 90000 lines | batch 141 ms | heap 95 mb
 // - 100000 lines | batch 156 ms | heap 90 mb
+
+    // TODO sprobuj stop watcha w kontrolerze dla dokladniejszego testu i sprwadzic - aktualnie okolo 6s ucieka w ostatnim commcie transakcyjnym (chyba)
     @Transactional
     public void upload(MultipartFile file) {
         StringBuilder report = new StringBuilder();
@@ -81,6 +86,11 @@ public class FileService {
                 kidRepository.save(kidToSave);
                 count++;
 
+                if (count == 1000) {
+                    entityManager.flush();
+                    entityManager.clear();
+                }
+
                 if (count % LOG_EVERY == 0) {
                     long chunkMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - chunkStart);
                     long usedMb = (Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory()) / (1024 * 1024);
@@ -88,6 +98,8 @@ public class FileService {
                     chunkStart = System.nanoTime();
                 }
             }
+            entityManager.flush();
+            entityManager.clear();
         } catch (IOException e) {
             throw new RuntimeException(e);
         } finally {
