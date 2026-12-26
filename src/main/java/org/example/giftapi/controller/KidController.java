@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.giftapi.model.command.CreateGiftCommand;
 import org.example.giftapi.model.command.UpdateGiftCommand;
 import org.example.giftapi.model.dto.GiftDTO;
+import org.example.giftapi.search.KidSearchCriteria;
 import org.example.giftapi.service.GiftService;
 import org.example.giftapi.service.KidService;
 import org.example.giftapi.model.command.CreateKidCommand;
@@ -39,7 +40,7 @@ public class KidController {
     private final GiftService giftService;
 
     @GetMapping
-    public ResponseEntity<PagedModel<KidDTO>> getAllKids(@RequestParam(required = false) Map<String, String> searchCriteria, @PageableDefault(size = 10) Pageable pageable) {
+    public ResponseEntity<PagedModel<KidDTO>> getAllKids( KidSearchCriteria searchCriteria, @PageableDefault(size = 10) Pageable pageable) {
         Page<KidDTO> page = kidService.getAllKids(searchCriteria ,pageable);
         return new ResponseEntity<>(new PagedModel<>(page), HttpStatus.OK);
     }

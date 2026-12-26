@@ -2,6 +2,7 @@ package org.example.giftapi.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.giftapi.mapper.KidMapper;
+import org.example.giftapi.search.KidSearchCriteria;
 import org.example.giftapi.search.KidSpecs;
 import org.example.giftapi.model.command.CreateKidCommand;
 import org.example.giftapi.model.Kid;
@@ -28,9 +29,9 @@ public class KidService {
     private final KidRepository kidRepository;
 
     @Transactional(readOnly = true)
-    public Page<KidDTO> getAllKids(Map<String, String> searchCriteria, Pageable pageable) {
-        Map<String, String> criteria = (searchCriteria == null) ? Map.of() : searchCriteria;
-        Specification<Kid> spec = KidSpecs.buildSpecification(criteria);
+    public Page<KidDTO> getAllKids(KidSearchCriteria criteria, Pageable pageable) {
+//        Map<String, String> criteria = (searchCriteria == null) ? Map.of() : searchCriteria;
+        Specification<Kid> spec = KidSpecs.from(criteria);
 
         return kidRepository.findAll(spec, pageable)
                 .map(KidMapper::mapToDTO);
