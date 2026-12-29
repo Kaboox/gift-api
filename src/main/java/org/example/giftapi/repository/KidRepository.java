@@ -9,7 +9,9 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface KidRepository extends JpaRepository<Kid, Integer>, JpaSpecificationExecutor<Kid> {
@@ -17,11 +19,16 @@ public interface KidRepository extends JpaRepository<Kid, Integer>, JpaSpecifica
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<Kid> findWithLockingById(Integer id);
 
-    // TODO zapytac czy tak moze byc? z tego co widze w tej wersji hibernate 7.4.15 dziala git
     @EntityGraph(attributePaths = "gifts")
     Page<Kid> findAll(Specification<Kid> specification, Pageable pageable);
 
     @EntityGraph(attributePaths = "gifts")
+    Page<Kid> findAll(Pageable pageable);
+
+    @EntityGraph(attributePaths = "gifts")
     Optional<Kid> findById(Integer id);
+
+//    @Query("SELECT * FROM kid k LEFT JOIN FETCH k.gifts LIMIT ")
+//    Page<Kid> findAllWithPre
 
 }
