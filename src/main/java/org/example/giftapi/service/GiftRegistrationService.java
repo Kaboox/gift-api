@@ -4,7 +4,9 @@ import lombok.RequiredArgsConstructor;
 import org.example.giftapi.model.Gift;
 import org.example.giftapi.model.Kid;
 import org.example.giftapi.repository.KidRepository;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,24 +20,34 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class GiftRegistrationService {
 
+    private static final BigDecimal PRICE_THRESHOLD = new BigDecimal("100.00");
+
+    private final JdbcTemplate jdbcTemplate;
+
     private final KidRepository kidRepository;
 
-    @Transactional
+    @Transactional(readOnly = true)
     public void process() {
-        Pageable pageable = PageRequest.of(0, 100);
-        Set<Kid> batchedKids = kidRepository.findAll(pageable).stream()
-                .collect(Collectors.toSet());
+        int pageNumber = 0;
+        int pageSize = 100;
+        Pageable pageable = PageRequest.of(pageNumber, pageSize);
+//        Set<Kid> batchedKids = kidRepository.findAll(pageable).stream()
+//                .collect(Collectors.toSet());
+        Page<Kid> kidPage;
 
-        for (Kid kid : batchedKids) {
-            int count = 0;
-            Set<Gift> gifts = kid.getGifts();
-            for (Gift gift : gifts) {
-                if (gift.getPrice().compareTo(new BigDecimal("100.00")) > 0) {
-                    count++;
+        do {
+            kidPage = kidRepository.findAll(pageable);
+            for (Kid kid : kidPage) {
+                int count = 0;
+                Set<Gift> gifts = kid.getGifts();
+                for (Gift gift : gifts) {
+                    if (gift.getPrice().compareTo(PRICE_THRESHOLD) > 0) {
+                        count++;
+                    }
                 }
+                System.out.println(count);
             }
-            System.out.println(count);
-        }
+        } while (kidPage.hasNext());
 
     }
 
