@@ -1,6 +1,5 @@
 package org.example.giftapi.service;
 
-import com.mysql.cj.jdbc.JdbcStatement;
 import lombok.RequiredArgsConstructor;
 import org.example.giftapi.model.Gift;
 import org.example.giftapi.model.Kid;
@@ -8,7 +7,6 @@ import org.example.giftapi.repository.KidRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -69,17 +67,12 @@ public class GiftRegistrationService {
     }
 
     public void processGift() {
-        long start = System.currentTimeMillis();
         int lastId = 0;
         Pageable firstPage = PageRequest.of(0, BATCH_SIZE);
 
         while (true) {
             List<Kid> kids = kidRepository.findByIdGreaterThanOrderByIdAsc(lastId, firstPage);
             if (kids.isEmpty()) {
-                long finish = System.currentTimeMillis();
-                long timeElapsed = finish - start;
-                System.out.println(timeElapsed);
-
                 break;
             }
 
@@ -92,9 +85,6 @@ public class GiftRegistrationService {
 
             lastId = kids.getLast().getId();
             if (kids.size() < BATCH_SIZE) {
-                long finish = System.currentTimeMillis();
-                long timeElapsed = finish - start;
-                System.out.println(timeElapsed);
                 break;
             }
         }
