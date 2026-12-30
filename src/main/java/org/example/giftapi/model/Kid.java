@@ -39,7 +39,7 @@ public class Kid {
     private LocalDate dateOfBirth;
 
     @OneToMany(mappedBy = "kid")
-    @BatchSize(size = 10)
+    @BatchSize(size = 500)
     private Set<Gift> gifts;
 
     @Version
