@@ -43,6 +43,15 @@ public class FileService {
             SET version = 0
             """;
 
+    private final String query_gifts = """
+            LOAD DATA LOCAL INFILE 'stream.csv'
+            INTO TABLE gift
+            FIELDS TERMINATED BY ','
+            LINES TERMINATED BY '\n'
+            IGNORE 1 ROWS
+            (name, price, kid_id)
+            """;
+
     private final KidRepository kidRepository;
 
     private final EntityManager entityManager;
@@ -125,6 +134,29 @@ public class FileService {
                     mysqlStmt.setLocalInfileInputStream(in);
                     try {
                         long affected = stmt.executeUpdate(query);
+                        return affected;
+                    } finally {
+                        mysqlStmt.setLocalInfileInputStream(null);
+                    }
+                }
+            });
+        } catch (IOException e) {
+            throw new UncheckedIOException("Failed to read a file", e);
+        }
+    }
+
+    @Transactional
+    public void uploadGifts(MultipartFile file) {
+        Long insertedRows = 0L;
+
+        try (InputStream in = new BufferedInputStream(file.getInputStream(), 64*1024)) {
+            // uzywamy aktualnego polaczenia z transakcji
+            insertedRows = jdbcTemplate.execute((Connection conn) -> {
+                try (Statement stmt = conn.createStatement()) {
+                    JdbcStatement mysqlStmt = stmt.unwrap(JdbcStatement.class);
+                    mysqlStmt.setLocalInfileInputStream(in);
+                    try {
+                        long affected = stmt.executeUpdate(query_gifts);
                         return affected;
                     } finally {
                         mysqlStmt.setLocalInfileInputStream(null);
