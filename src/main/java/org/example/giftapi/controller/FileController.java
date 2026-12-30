@@ -22,12 +22,25 @@ import java.awt.print.Pageable;
 public class FileController {
 
     private final FileService fileService;
+
     private final GiftRegistrationService giftRegistrationService;
 
 
     @PostMapping
     public ResponseEntity<Void> upload(@RequestParam MultipartFile file) {
         fileService.upload(file);
+        return new ResponseEntity<>(HttpStatus.ACCEPTED);
+    }
+
+    @PostMapping("/gift")
+    public ResponseEntity<Void> uploadGifts(@RequestParam MultipartFile file) {
+        fileService.uploadGifts(file);
+        return new ResponseEntity<>(HttpStatus.ACCEPTED);
+    }
+
+    @GetMapping("/gift")
+    public ResponseEntity<Void> process() {
+        giftRegistrationService.processGift();
         return new ResponseEntity<>(HttpStatus.ACCEPTED);
     }
 }

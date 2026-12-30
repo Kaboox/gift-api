@@ -23,10 +23,12 @@ public interface KidRepository extends JpaRepository<Kid, Integer>, JpaSpecifica
     Page<Kid> findAll(Specification<Kid> specification, Pageable pageable);
 
     @EntityGraph(attributePaths = "gifts")
-    Page<Kid> findAll(Pageable pageable);
+    List<Kid> findByIdGreaterThanOrderByIdAsc(Integer lastId, Pageable pageable);
 
     @EntityGraph(attributePaths = "gifts")
     Optional<Kid> findById(Integer id);
+
+
 
 //    @Query("SELECT * FROM kid k LEFT JOIN FETCH k.gifts LIMIT ")
 //    Page<Kid> findAllWithPre

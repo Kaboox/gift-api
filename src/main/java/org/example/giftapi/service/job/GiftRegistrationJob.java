@@ -13,9 +13,9 @@ public class GiftRegistrationJob {
 
     private final GiftRegistrationService giftRegistrationService;
 
-    @Scheduled(cron = "${job.cron.gift-registration}")
-    public void startProcessing() {
-        log.info("Gift registration processing started");
-        giftRegistrationService.process();
-    }
+//    @Scheduled(cron = "${job.cron.gift-registration}")
+//    public void startProcessing() {
+//        log.info("Gift registration processing started");
+//        giftRegistrationService.process();
+//    }
 }
